@@ -1,0 +1,53 @@
+{
+  "id": "antumi.jupyter",
+  "version": "0.1.0",
+  "engines": {
+    "antumi": ">=0.21.8 <1.0.0"
+  },
+  "contributes": {
+    "pages": [
+      {
+        "id": "jupyter",
+        "label": "Jupyter",
+        "translations": {
+          "en": {
+            "label": "Jupyter"
+          }
+        },
+        "entry": "page/index.html",
+        "icon": {
+          "path": "M6 3.5h8.5A1.5 1.5 0 0 1 16 5v10a1.5 1.5 0 0 1-1.5 1.5H6A1.5 1.5 0 0 1 4.5 15V5A1.5 1.5 0 0 1 6 3.5Z M7.5 7h5 M7.5 10h5 M7.5 13h3"
+        }
+      }
+    ]
+  },
+  "entry": {
+    "runtime": "node",
+    "main": "main.mjs"
+  },
+  "env": [
+    "HOME",
+    "USER",
+    "LOGNAME",
+    "SHELL",
+    "LANG",
+    "LC_ALL",
+    "TMPDIR",
+    "TEMP",
+    "TMP",
+    "APPDATA",
+    "LOCALAPPDATA",
+    "USERPROFILE",
+    "PATHEXT",
+    "WINDIR",
+    "XDG_RUNTIME_DIR",
+    "XDG_DATA_HOME",
+    "XDG_CONFIG_HOME",
+    "CONDA_PREFIX",
+    "CONDA_DEFAULT_ENV",
+    "VIRTUAL_ENV",
+    "MAMBA_ROOT_PREFIX",
+    "PYTHONHOME",
+    "PYTHONPATH"
+  ]
+}

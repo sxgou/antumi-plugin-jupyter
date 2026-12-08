@@ -1,0 +1,262 @@
+:root {
+  color-scheme: light dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg, #fff);
+  color: var(--text, #111);
+  font: var(--chat-font-size, 14px) / 1.5 var(--font, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
+}
+
+.page {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 32px 28px 40px;
+}
+
+.head {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.mark {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  background: var(--accent-bg, color-mix(in srgb, var(--accent, #e46e2e) 14%, transparent));
+  color: var(--accent, #e46e2e);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+h1 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.sub {
+  margin: 2px 0 0;
+  color: var(--text-muted, #666);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.card {
+  border: 1px solid var(--border, rgba(0, 0, 0, 0.12));
+  background: var(--surface, #fff);
+  border-radius: 12px;
+  padding: 18px 20px;
+}
+
+.status-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 24px;
+  flex-wrap: wrap;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--text-muted, #999);
+  flex: none;
+}
+
+.dot[data-phase="running"] {
+  background: var(--accent, #e46e2e);
+}
+
+.dot[data-phase="starting"] {
+  background: var(--warning, #d99a00);
+}
+
+.dot[data-phase="failed"] {
+  background: var(--danger, #d33);
+}
+
+.phase {
+  font-weight: 600;
+}
+
+.meta {
+  color: var(--text-muted, #666);
+  font-size: 12px;
+}
+
+.meta:not(:empty)::before {
+  content: "·";
+  margin-right: 8px;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+
+.button {
+  appearance: none;
+  border: 1px solid var(--border, rgba(0, 0, 0, 0.12));
+  background: var(--fill, rgba(0, 0, 0, 0.04));
+  color: var(--text, #111);
+  border-radius: 8px;
+  padding: 7px 14px;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.button:hover:not(:disabled) {
+  border-color: var(--border-2, rgba(0, 0, 0, 0.2));
+}
+
+.button:focus-visible,
+.input:focus-visible,
+.link:focus-visible {
+  outline: 2px solid var(--focus, #4a90e2);
+  outline-offset: 1px;
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.button.primary {
+  background: var(--accent, #e46e2e);
+  border-color: transparent;
+  color: var(--accent-text, #fff);
+  font-weight: 600;
+}
+
+.button.ghost {
+  background: transparent;
+}
+
+.error {
+  margin: 14px 0 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--danger, #d33) 10%, transparent);
+  color: var(--danger, #d33);
+  font-size: 13px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.settings {
+  margin-top: 18px;
+  border-top: 1px solid var(--border, rgba(0, 0, 0, 0.1));
+  padding-top: 14px;
+}
+
+.settings summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.field {
+  display: block;
+  margin: 14px 0 6px;
+  color: var(--text-muted, #666);
+  font-size: 12px;
+}
+
+.input {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border, rgba(0, 0, 0, 0.15));
+  background: var(--bg, #fff);
+  color: var(--text, #111);
+  font: inherit;
+  font-size: 13px;
+}
+
+.mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.hint {
+  margin: 8px 0 0;
+  color: var(--text-muted, #666);
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.settings-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+
+.logs {
+  margin: 14px 0 0;
+  max-height: 260px;
+  overflow: auto;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border, rgba(0, 0, 0, 0.1));
+  background: var(--fill, rgba(0, 0, 0, 0.03));
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.foot {
+  margin-top: 22px;
+}
+
+.link {
+  appearance: none;
+  border: 0;
+  background: none;
+  color: var(--accent, #e46e2e);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  padding: 0;
+  border-radius: 4px;
+}
+
+@media (max-width: 520px) {
+  .page {
+    padding: 22px 16px 28px;
+  }
+
+  .head {
+    gap: 12px;
+  }
+
+  .mark {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+  }
+}
